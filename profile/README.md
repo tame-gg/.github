@@ -31,9 +31,9 @@
   </a>
 </p>
 
-[![Site: tame.gg/stats](https://img.shields.io/badge/site-tame.gg%2Fstats-E8B84A?style=flat-square&labelColor=15110A)](https://tame.gg/stats)
-[![Discord bot stars](https://img.shields.io/github/stars/tame-gg/tame-stats-bot?style=flat-square&label=bot%20stars&labelColor=15110A&color=D9A63C)](https://github.com/tame-gg/tame-stats-bot)
-[![Discord bot top language](https://img.shields.io/github/languages/top/tame-gg/tame-stats-bot?style=flat-square&labelColor=15110A&color=C99530)](https://github.com/tame-gg/tame-stats-bot)
+[![Site: tame.gg/stats](https://img.shields.io/badge/site-tame.gg%2Fstats-ABE0FD?style=flat-square&labelColor=0E235E)](https://tame.gg/stats)
+[![Discord bot stars](https://img.shields.io/github/stars/tame-gg/tame-stats-bot?style=flat-square&label=bot%20stars&labelColor=0E235E&color=7FC4F0)](https://github.com/tame-gg/tame-stats-bot)
+[![Discord bot top language](https://img.shields.io/github/languages/top/tame-gg/tame-stats-bot?style=flat-square&labelColor=0E235E&color=5AA8E0)](https://github.com/tame-gg/tame-stats-bot)
 
 **Every Hypixel stat, with its history.** tame.gg/stats snapshots Hypixel every night and keeps the history, so a player page shows how someone is trending, not only where they stand today.
 
@@ -67,9 +67,9 @@ tame.gg is not affiliated with Mojang or Hypixel Inc.
   </a>
 </p>
 
-[![Latest Flavor release](https://img.shields.io/github/v/release/tame-gg/Flavor?include_prereleases&style=flat-square&label=release&labelColor=15110A&color=E8B84A)](https://github.com/tame-gg/Flavor/releases)
-[![Flavor stars](https://img.shields.io/github/stars/tame-gg/Flavor?style=flat-square&labelColor=15110A&color=D9A63C)](https://github.com/tame-gg/Flavor/stargazers)
-[![Flavor license](https://img.shields.io/github/license/tame-gg/Flavor?style=flat-square&labelColor=15110A&color=C99530)](https://github.com/tame-gg/Flavor/blob/main/LICENSE)
+[![Latest Flavor release](https://img.shields.io/github/v/release/tame-gg/Flavor?include_prereleases&style=flat-square&label=release&labelColor=0E235E&color=ABE0FD)](https://github.com/tame-gg/Flavor/releases)
+[![Flavor stars](https://img.shields.io/github/stars/tame-gg/Flavor?style=flat-square&labelColor=0E235E&color=7FC4F0)](https://github.com/tame-gg/Flavor/stargazers)
+[![Flavor license](https://img.shields.io/github/license/tame-gg/Flavor?style=flat-square&labelColor=0E235E&color=5AA8E0)](https://github.com/tame-gg/Flavor/blob/main/LICENSE)
 
 **Several tailnets, connected side by side.** Flavor is a desktop app, CLI and per-user daemon for Linux, macOS and Windows that keeps Tailscale and Headscale networks connected at the same time, and tells you where a connection goes when two of them use the same address.
 
@@ -110,9 +110,9 @@ Flavor is in beta. Release tarballs for other Linux distributions, and how to ve
   </a>
 </p>
 
-[![Lychee release: coming soon](https://img.shields.io/badge/release-coming%20soon-E8B84A?style=flat-square&labelColor=15110A)](https://tame.gg/projects/lychee)
-[![Lychee stars](https://img.shields.io/github/stars/tame-gg/lychee?style=flat-square&labelColor=15110A&color=D9A63C)](https://github.com/tame-gg/lychee/stargazers)
-[![Lychee license](https://img.shields.io/github/license/tame-gg/lychee?style=flat-square&labelColor=15110A&color=C99530)](https://github.com/tame-gg/lychee/blob/main/LICENSE)
+[![Lychee release: coming soon](https://img.shields.io/badge/release-coming%20soon-ABE0FD?style=flat-square&labelColor=0E235E)](https://tame.gg/projects/lychee)
+[![Lychee stars](https://img.shields.io/github/stars/tame-gg/lychee?style=flat-square&labelColor=0E235E&color=7FC4F0)](https://github.com/tame-gg/lychee/stargazers)
+[![Lychee license](https://img.shields.io/github/license/tame-gg/lychee?style=flat-square&labelColor=0E235E&color=5AA8E0)](https://github.com/tame-gg/lychee/blob/main/LICENSE)
 
 **One download, every connection you have.** Lychee is a download accelerator for Windows, macOS and Linux. It fetches one file over several connections at once, and over several networks: with Wi-Fi and a phone tethered over USB, both work on the same download. Lychee is based on [Plexo](https://github.com/anmolkapil/plexo) (MIT).
 
@@ -145,9 +145,9 @@ It needs no VPN, virtual adapter, kernel extension or administrator rights.
   </a>
 </p>
 
-[![Latest Silk release](https://img.shields.io/github/v/release/tame-gg/Silk?style=flat-square&label=release&labelColor=15110A&color=E8B84A)](https://github.com/tame-gg/Silk/releases)
-[![Silk stars](https://img.shields.io/github/stars/tame-gg/Silk?style=flat-square&labelColor=15110A&color=D9A63C)](https://github.com/tame-gg/Silk/stargazers)
-[![Silk license](https://img.shields.io/github/license/tame-gg/Silk?style=flat-square&labelColor=15110A&color=C99530)](https://github.com/tame-gg/Silk/blob/main/LICENSE)
+[![Latest Silk release](https://img.shields.io/github/v/release/tame-gg/Silk?style=flat-square&label=release&labelColor=0E235E&color=ABE0FD)](https://github.com/tame-gg/Silk/releases)
+[![Silk stars](https://img.shields.io/github/stars/tame-gg/Silk?style=flat-square&labelColor=0E235E&color=7FC4F0)](https://github.com/tame-gg/Silk/stargazers)
+[![Silk license](https://img.shields.io/github/license/tame-gg/Silk?style=flat-square&labelColor=0E235E&color=5AA8E0)](https://github.com/tame-gg/Silk/blob/main/LICENSE)
 
 **Multithreaded, and still runs your plugins.** Silk is a Minecraft server platform built on Folia's regional multithreading, with plugin compatibility as the default rather than an afterthought.
 
@@ -176,9 +176,9 @@ Silk is alpha, targets Minecraft 26.3 and builds with JDK 25. Each release also 
   </a>
 </p>
 
-[![Latest Conduit release](https://img.shields.io/github/v/release/tame-gg/conduit?style=flat-square&label=release&labelColor=15110A&color=E8B84A)](https://github.com/tame-gg/conduit/releases/latest)
-[![Conduit stars](https://img.shields.io/github/stars/tame-gg/conduit?style=flat-square&labelColor=15110A&color=D9A63C)](https://github.com/tame-gg/conduit/stargazers)
-[![Conduit license](https://img.shields.io/github/license/tame-gg/conduit?style=flat-square&labelColor=15110A&color=C99530)](https://github.com/tame-gg/conduit/blob/main/LICENSE)
+[![Latest Conduit release](https://img.shields.io/github/v/release/tame-gg/conduit?style=flat-square&label=release&labelColor=0E235E&color=ABE0FD)](https://github.com/tame-gg/conduit/releases/latest)
+[![Conduit stars](https://img.shields.io/github/stars/tame-gg/conduit?style=flat-square&labelColor=0E235E&color=7FC4F0)](https://github.com/tame-gg/conduit/stargazers)
+[![Conduit license](https://img.shields.io/github/license/tame-gg/conduit?style=flat-square&labelColor=0E235E&color=5AA8E0)](https://github.com/tame-gg/conduit/blob/main/LICENSE)
 
 **Velocity, with the plugins built in.** Conduit is a fork of [Velocity-CTD](https://github.com/GemstoneGG/Velocity-CTD) for people who run networks, modded or not. It folds the usual proxy-side plugin stack into the proxy and configures all of it from one `conduit.toml`.
 
@@ -295,7 +295,7 @@ Flavor takes reports through [GitHub private vulnerability reporting](https://gi
 <!-- Footer -->
 <br>
 
-<a href="https://tame.gg"><img src="/profile/assets/divider.svg" width="100%" alt="tame.gg divider: a gold line runs out from a gold diamond at the center"></a>
+<a href="https://tame.gg"><img src="/profile/assets/divider.svg" width="100%" alt="tame.gg divider: a sky-blue line runs out from a sky-blue diamond at the center"></a>
 
 <p align="center">
   <a href="https://tame.gg">tame.gg</a> &nbsp;·&nbsp; <a href="https://tame.gg/stats">stats</a> &nbsp;·&nbsp; <a href="https://tame.gg/projects">projects</a> &nbsp;·&nbsp; <a href="https://status.tame.gg">status</a> &nbsp;·&nbsp; <a href="https://github.com/tame-gg/homebrew-tap">homebrew tap</a>
