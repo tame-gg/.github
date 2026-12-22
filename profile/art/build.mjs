@@ -382,6 +382,111 @@ function freshlock(card) {
   return card('FreshLock', 'Touch ID for any app on your Mac.', { bg: [[0, '#CFC9FF'], [1, '#B3B5F8']], ink: NAVY, soft: '#2B2F78', dots: '#fff', dotO: 0.7, seed: 52, css, art, defs });
 }
 
+function conduit(card) {
+  // One pipe in, three servers out. The middle one drops, and its players go to the others until it is back.
+  const D = 9;
+  const [down, up] = [2.6, 6.4];
+  const cy = 170;
+  const outs = [['LOBBY', 78], ['GAMES', cy], ['BUILD', 262]];
+  const lane = (y) => `M330 ${cy}C392 ${cy} 376 ${y} 436 ${y}`;
+  let css = '@keyframes fl{to{stroke-dashoffset:-60}}.fl{animation:fl 1.1s linear infinite}@keyframes hb{0%,100%{opacity:1}50%{opacity:.3}}.hb{animation:hb 1s steps(2) infinite}';
+  // `live` is on while all three serve; `re` only while the middle one is out.
+  css += kf('lv', D, [[0, 'opacity:1'], [down, 'opacity:1'], [down + 0.1, 'opacity:0'], [up, 'opacity:0'], [up + 0.1, 'opacity:1'], [D, 'opacity:1']]) + `.lv{animation:lv ${D}s linear infinite}`;
+  css += kf('re', D, [[0, 'opacity:0'], [down + 0.3, 'opacity:0'], [down + 0.5, 'opacity:1'], [up + 0.2, 'opacity:1'], [up + 0.4, 'opacity:0'], [D, 'opacity:0']]) + `.re{opacity:0;animation:re ${D}s linear infinite}`;
+  css += kf('off', D, [[0, 'opacity:0'], [down, 'opacity:0'], [down + 0.1, 'opacity:1'], [up, 'opacity:1'], [up + 0.1, 'opacity:0'], [D, 'opacity:0']]) + `.off{opacity:0;animation:off ${D}s linear infinite}`;
+  css += kf('sh', D, [[0, 'transform:none'], [down, 'transform:none'], [down + 0.1, 'transform:translateX(5px)'], [down + 0.2, 'transform:translateX(-5px)'], [down + 0.3, 'transform:translateX(3px)'], [down + 0.4, 'transform:none'], [D, 'transform:none']]) + `.sh{animation:sh ${D}s linear infinite}`;
+  const flow = (d, c, delay) => `<path class="fl" style="animation-delay:${r1(delay)}s" d="${d}" stroke="${c}" stroke-width="12" stroke-dasharray="12 48"/>`;
+  let art = `<path d="M-160 ${cy}H240" stroke="${NAVY}" stroke-opacity=".16" stroke-width="64"/>`;
+  [[-20, NAVY, 0], [0, '#C22F5B', -0.4], [20, '#2B57C9', -0.75]].forEach(([o, c, dl]) => { art += flow(`M-160 ${cy + o}H240`, c, dl); });
+  outs.forEach(([, y]) => { art += `<path d="${lane(y)}" stroke="${NAVY}" stroke-opacity=".16" stroke-width="30"/>`; });
+  art += flow(lane(78), NAVY, 0) + flow(lane(262), '#2B57C9', -0.6);
+  art += `<g class="lv">${flow(lane(cy), '#C22F5B', -0.3)}</g><g class="re">${flow(lane(78), '#C22F5B', -0.55)}${flow(lane(262), '#C22F5B', -0.05)}</g>`;
+  // The proxy: the project's own mark in a navy block.
+  art += `<path d="${pixelRect(214, cy - 62, 124, 124, 6, 2)}" fill="${NAVY}"/>${icon(['#......#', '.#....#.', '..####..', '..#oo#..', '..#oo#..', '..####..', '.#....#.', '#......#'], 10, 236, cy - 40, '#BFF1EA')}`;
+  outs.forEach(([label, y], i) => {
+    const box = pixelRect(436, y - 27, 122, 54, 4, 2);
+    const face = (bg, dot, ink, blink) => `<path d="${box}" fill="${bg}"/><path class="${blink ? 'hb' : ''}" d="M452 ${y - 6}h12v12h-12z" fill="${dot}"/>${text(F.mono, label, 18, 476, y + 6.5, ink)}`;
+    art += i === 1 ? `<g class="sh">${face(NAVY, '#8FE08A', '#fff', true)}<g class="off">${face('#C22F5B', '#fff', '#fff', false)}</g></g>` : face(NAVY, '#8FE08A', '#fff', true);
+  });
+  return card('Conduit', 'One proxy in front of every server.', { bg: [[0, '#C4F3EC'], [1, '#86D3DA']], ink: NAVY, soft: '#17406B', dots: '#fff', dotO: 0.75, seed: 61, css, art });
+}
+
+function palladium(card) {
+  // Twenty ticks. The sweep takes the ones over the 50 ms line back under it.
+  const D = 8;
+  const n = 20;
+  const [x0, w, gap, base, cell] = [40, 13, 6, 300, 10];
+  const line = 160;
+  const rand = rng(23);
+  const stack = (i, h) => Array.from({ length: h }, (_, q) => `M${x0 + i * (w + gap)} ${base - (q + 1) * cell}h${w}v${cell - 3}h${-w}z`);
+  const [t0, per] = [1.8, 0.1];
+  let css = '@keyframes ja{0%,49%{opacity:1}50%,100%{opacity:0}}@keyframes jb{0%,49%{opacity:0}50%,100%{opacity:1}}@keyframes hb{0%,100%{opacity:1}50%{opacity:.3}}';
+  css += kf('ho', D, [[0, 'opacity:0'], [0.05, 'opacity:1'], [t0, 'opacity:1'], [t0 + 0.05, 'opacity:0'], [D, 'opacity:0']]);
+  css += kf('co', D, [[0, 'opacity:0'], [t0, 'opacity:0'], [t0 + 0.05, 'opacity:1'], [D - 2.2, 'opacity:1'], [D - 2.1, 'opacity:0'], [D, 'opacity:0']]);
+  css += `.ho{opacity:0;animation:ho ${D}s linear infinite}.co{animation:co ${D}s linear infinite}.ja{animation:ja 1.1s linear infinite}.jb{opacity:0;animation:jb 1.1s linear infinite}`;
+  let art = '';
+  for (let i = 0; i < n; i++) {
+    const hot = 9 + Math.round(rand() * 5 + Math.sin(i * 0.7) * 5 + 3);
+    const cool = 4 + Math.round(rand() * 3);
+    const rows = stack(i, Math.min(24, hot));
+    const under = (base - line) / cell;
+    const dl = `style="animation-delay:${r1(i * per - D)}s"`;
+    art += `<g class="ho" ${dl}><path d="${rows.slice(0, under).join('')}" fill="${LAV}"/>${rows.length > under ? `<path d="${rows.slice(under).join('')}" fill="${PINK}"/>` : ''}</g>`;
+    const top = `M${x0 + i * (w + gap)} ${base - (cool + 1) * cell}h${w}v${cell - 3}h${-w}z`;
+    art += `<g class="co" ${dl}><path d="${stack(i, cool).join('')}" fill="${SKY}"/><path class="${i % 2 ? 'ja' : 'jb'}" style="animation-delay:${r1(-rand() * 1.1)}s" d="${top}" fill="${SKY}"/></g>`;
+  }
+  const span = n * (w + gap) - gap;
+  art += `<path d="M${x0 - 12} ${line}H${x0 + span + 12}" stroke="${GOLD}" stroke-width="4" stroke-dasharray="12 8"/><path d="M${x0 - 12} ${base + 5}H${x0 + span + 12}" stroke="${LAV}" stroke-opacity=".5" stroke-width="4"/>`;
+  art += text(F.mono, '50 MS', 17, x0 + span + 24, line + 6, GOLD);
+  css += kf('sw', D, [[0, 'opacity:0;transform:none'], [t0 - 0.3, 'opacity:0;transform:none'], [t0 - 0.1, 'opacity:1;transform:none'], [t0 + n * per, `opacity:1;transform:translateX(${span}px)`], [t0 + n * per + 0.3, `opacity:0;transform:translateX(${span}px)`], [D, 'opacity:0;transform:none']]) + `.sw{opacity:0;animation:sw ${D}s linear infinite}`;
+  art += `<path class="sw" d="M${x0 - 4} 44h8v${base - 34}h-8z" fill="#fff"/>`;
+  // Ticks per second, the number that has to hold. It recovers as the sweep reaches the last tick.
+  const ok = t0 + n * per;
+  css += kf('lo', D, [[0, 'opacity:1'], [ok, 'opacity:1'], [ok + 0.01, 'opacity:0'], [D, 'opacity:0']]) + kf('hi', D, [[0, 'opacity:0'], [ok, 'opacity:0'], [ok + 0.01, 'opacity:1'], [D, 'opacity:1']]);
+  css += `.lo{opacity:0;animation:lo ${D}s linear infinite}.hi{animation:hi ${D}s linear infinite}`;
+  art += `<path d="${pixelRect(444, 188, 116, 122, 5, 2)}" fill="${SKY}"/>${['13', '20'].map((v, i) => text(F.anton, v, 66, 502, 262, NAVY, { anchor: 'middle', attr: `class="${i ? 'hi' : 'lo'}"` })).join('')}<path style="animation:hb 1s steps(2) infinite" d="M466 280h11v11h-11z" fill="${NAVY}"/>${text(F.mono, 'TPS', 18, 488, 292, NAVY)}`;
+  return card('Palladium', 'A server fork that keeps its ticks on time.', { bg: [[0, '#1D1550'], [1, '#4A389C']], ink: PALE, soft: '#D9D2FF', dots: LAV, dotO: 0.24, seed: 72, css, art });
+}
+
+function silk(card) {
+  // A world split into regions. Each one ticks at its own pace, on its own thread.
+  const [mx, my, s] = [34, 36, 27];
+  const map = ['aaaaabbbbb', 'aaaabbbbbb', 'aaaaabbbbb', 'aaaccbbbbd', 'accccccbdd', 'ccccccdddd', 'ccccccdddd', 'cccccddddd', 'cccccddddd', 'ccccdddddd'];
+  const R = { a: ['#2B57C9', 1.7, 90, 212], b: ['#C22F5B', 2.3, 158, 70], c: [NAVY, 2.9, 226, 282], d: ['#7A4BD0', 2, 280, 142] };
+  const rand = rng(14);
+  let css = '@keyframes tk{0%{opacity:.95}30%,100%{opacity:0}}.tk{opacity:0}@keyframes th{to{stroke-dashoffset:-64}}';
+  let art = `<path d="${pixelRect(mx - 9, my - 9, s * 10 + 16, s * 10 + 16, 5, 2)}" fill="#fff" fill-opacity=".55"/>`;
+  const at = (c, r) => `M${mx + c * s} ${my + r * s}h${s - 2}v${s - 2}h${2 - s}z`;
+  // Threads first, so they run out from under the map. They cross like a weave.
+  const [xa, xb] = [mx + s * 10, 480];
+  const keys = Object.keys(R);
+  const strand = ([, , y0, y1]) => `M${xa - 20} ${y0}H${xa + 6}C${xa + 90} ${y0} ${xb - 96} ${y1} ${xb} ${y1}`;
+  let threads = '';
+  for (const k of keys) threads += `<path d="${strand(R[k])}" stroke="#FCDDA6" stroke-width="22"/><path d="${strand(R[k])}" stroke="${R[k][0]}" stroke-width="12"/><path style="animation:th ${r1(R[k][1] * 0.6)}s linear infinite" d="${strand(R[k])}" stroke="#fff" stroke-width="6" stroke-dasharray="10 54"/>`;
+  art = threads + art;
+  for (const k of keys) {
+    const [col, dur] = R[k];
+    let all = '';
+    let soft = '';
+    const wave = {};
+    map.forEach((row, r) => [...row].forEach((ch, c) => {
+      if (ch !== k) return;
+      all += at(c, r);
+      if (rand() < 0.35) soft += at(c, r);
+      const p = Math.floor(rand() * 6);
+      wave[p] = (wave[p] ?? '') + at(c, r);
+    }));
+    art += `<path d="${all}" fill="${col}"/><path d="${soft}" fill="#fff" fill-opacity=".14"/>`;
+    for (const [p, d] of Object.entries(wave)) art += `<path class="tk" style="animation:tk ${dur}s linear ${r1(-dur + (p * dur) / 6)}s infinite" d="${d}" fill="#FFE9BF"/>`;
+  }
+  // Where each thread lands.
+  css += '@keyframes hb{0%,100%{opacity:1}50%{opacity:.3}}';
+  keys.map((k) => R[k]).sort((p, q) => p[3] - q[3]).forEach(([col, dur, , y], i) => {
+    art += `<path d="${pixelRect(xb - 6, y - 24, 80, 48, 4, 2)}" fill="${col}"/><path style="animation:hb ${r1(dur / 2)}s steps(2) infinite" d="M${xb + 9} ${y - 6}h12v12h-12z" fill="#fff"/>${text(F.mono, `T${i + 1}`, 19, xb + 32, y + 7, '#fff')}`;
+  });
+  return card('Silk', 'Every region of the world on its own thread.', { bg: [[0, '#FFF1D2'], [1, '#FACB85']], ink: NAVY, soft: '#4A3A6B', dots: '#fff', dotO: 0.85, seed: 83, css, art });
+}
+
 /* ---------------------------------------------------- tools, buttons, end */
 
 function tools(mode) {
@@ -447,7 +552,9 @@ function footer() {
 }
 
 const PROJECTS = { flavor, lychee, powerflow, notchagent, kestrel, freshlock };
-for (const [n, f] of Object.entries(PROJECTS)) {
+// On the website, but not on the profile README and without a banner.
+const SITE_ONLY = { conduit, palladium, silk };
+for (const [n, f] of Object.entries(MODE === 'scenes' ? { ...PROJECTS, ...SITE_ONLY } : PROJECTS)) {
   const out = f({ profile: card, banners: banner, scenes: scene }[MODE]);
   save(`${n}.svg`, out);
   if (MODE === 'scenes') save(`${n}-still.svg`, out.replace('@media (prefers-reduced-motion:reduce){*{animation:none!important}}', '*{animation:none!important}'));
