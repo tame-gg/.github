@@ -1,12 +1,17 @@
 // Builds every image in profile/assets except the avatar.
 //   npm install && node build.mjs [output folder]
+// Wide banners for the project READMEs:
+//   node build.mjs --banners <output folder>
+// Text-free scenes for the cards on tame.gg, plus a still of each for reduced motion:
+//   node build.mjs --scenes <output folder>
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { F, type, text, wordmark, kf, pixelRect, gridPath, icon, rng, ditherSky, cursor, pointer, svg, r1 } from './lib.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
-const OUT = process.argv[2] ?? join(here, '..', 'assets');
+const MODE = process.argv[2]?.startsWith('--') ? process.argv[2].slice(2) : 'profile';
+const OUT = process.argv[MODE === 'profile' ? 2 : 3] ?? join(here, '..', 'assets');
 mkdirSync(OUT, { recursive: true });
 const { icons: ICON, lychee: LYCHEE } = JSON.parse(readFileSync(join(here, 'pixels.json'), 'utf8'));
 const save = (name, s) => {
@@ -132,7 +137,22 @@ function card(name, line, { bg, ink, soft, dots, dotO = 0.5, seed = 3, css = '',
   return svg(CW, CH, `${name}: ${line}`, sky.css + css, body);
 }
 
-function flavor() {
+/** The same scene as a wide README banner: name on the left, art on the right. */
+function banner(name, line, { bg, ink, soft, dots, dotO = 0.5, seed = 3, css = '', art, defs = '' }) {
+  const [W, H] = [1200, 420];
+  const sky = ditherSky({ w: W, h: H, frames: 6, dur: 13, seed, color: dots, opacity: dotO, density: (u, v, n) => (n - 0.55) * 1.9 + Math.max(0, v - 0.6) * 0.35 });
+  const body = `<defs>${vgrad('bg', bg)}<clipPath id="c"><path d="${pixelRect(0, 0, W, H, 6, 3)}"/></clipPath>${defs}</defs><g clip-path="url(#c)"><rect width="${W}" height="${H}" fill="url(#bg)"/>${sky.svg}${wordmark(44, 56, 84, ink, soft).svg}${text(F.anton, name.toUpperCase(), 116, 54, 312, ink)}${text(F.inter, line, 26, 57, 362, soft)}<g transform="translate(588 20) scale(1.06)">${art}</g></g>`;
+  return svg(W, H, `${name}: ${line}`, sky.css + css, body);
+}
+
+/** Just the art. The middle 600 x 340 holds the scene; the rest is sky that a card may crop. */
+function scene(name, line, { bg, dots, dotO = 0.5, seed = 3, css = '', art, defs = '' }) {
+  const [W, H] = [900, 400];
+  const sky = ditherSky({ w: W, h: H, frames: 6, dur: 13, seed, color: dots, opacity: dotO, density: (u, v, n) => (n - 0.55) * 1.9 + Math.max(0, v - 0.6) * 0.35 });
+  return svg(W, H, `${name}: ${line}`, sky.css + css, `<defs>${vgrad('bg', bg)}${defs}</defs><rect width="${W}" height="${H}" fill="url(#bg)"/>${sky.svg}<g transform="translate(150 20)">${art}</g>`);
+}
+
+function flavor(card) {
   // Three networks, one computer in all of them.
   const R = 128;
   const cy = 168;
@@ -165,7 +185,7 @@ function flavor() {
   return card('Flavor', 'Every tailnet connected, side by side.', { bg: [[0, '#0A1A4C'], [1, '#17357F']], ink: PALE, soft: SKY, dots: DEEP, dotO: 0.4, seed: 21, css, art });
 }
 
-function lychee() {
+function lychee(card) {
   // The download is the app's own pixel lychee, delivered as blocks over three networks.
   const D = 9;
   const N = 48;
@@ -221,7 +241,7 @@ function lychee() {
   return card('Lychee', 'One download, every network you have.', { bg: [[0, '#FBD3E6'], [1, '#F2A9CC']], ink: NAVY, soft: '#33265E', dots: '#fff', dotO: 0.75, seed: 4, css, art });
 }
 
-function powerflow() {
+function powerflow(card) {
   // Ribbon widths are in proportion to watts: 96 in, 96 out.
   const k = 1.72;
   const outs = [['BATTERY', 55, NAVY], ['CHIP', 28, '#2B57C9'], ['SCREEN', 10, DEEP], ['FANS', 3, '#5B49C9']];
@@ -256,7 +276,7 @@ function powerflow() {
   return card('Powerflow', 'See where your Mac’s power goes.', { bg: [[0, '#C9ECFE'], [1, '#93D2F8']], ink: NAVY, soft: '#1B3A80', dots: '#fff', dotO: 0.8, seed: 15, css, art });
 }
 
-function notchagent() {
+function notchagent(card) {
   // The notch opens, an agent asks, a click answers.
   const D = 9;
   const cx = 300;
@@ -282,7 +302,7 @@ function notchagent() {
   return card('NotchAgent', 'Your AI agents, live in the notch.', { bg: [[0, '#060D28'], [1, '#101E4C']], ink: PALE, soft: SKY, dots: DEEP, dotO: 0.35, seed: 30, css, art, defs });
 }
 
-function kestrel() {
+function kestrel(card) {
   // One row per app, one column per day, a scan passing over the month.
   const D = 8;
   const apps = [['Browser', 0.74], ['Editor', 0.62], ['Chat', 0.42], ['Music', 0.5], ['Backups', 0.42]];
@@ -316,7 +336,7 @@ function kestrel() {
   return card('Kestrel', 'What every app did, for 30 days.', { bg: [[0, '#1C458E'], [1, '#2F63BC']], ink: PALE, soft: '#D4EEFE', dots: SKY, dotO: 0.22, seed: 41, css, art });
 }
 
-function freshlock() {
+function freshlock(card) {
   // A window sits behind a pixel shutter until a fingerprint clears it.
   const D = 9;
   const [wx, wy, ww, wh] = [84, 34, 432, 288];
@@ -426,12 +446,19 @@ function footer() {
   return svg(W, H, 'A pixel sky', css, body);
 }
 
-for (const m of ['light', 'dark']) {
-  save(`hero-${m}.svg`, hero(m));
-  save(`tools-${m}.svg`, tools(m));
-  save(`button-site-${m}.svg`, button('Visit tame.gg', m, true));
-  save(`button-projects-${m}.svg`, button('All projects', m, false));
-  save(`button-tools-${m}.svg`, button('Browser tools', m, false));
+const PROJECTS = { flavor, lychee, powerflow, notchagent, kestrel, freshlock };
+for (const [n, f] of Object.entries(PROJECTS)) {
+  const out = f({ profile: card, banners: banner, scenes: scene }[MODE]);
+  save(`${n}.svg`, out);
+  if (MODE === 'scenes') save(`${n}-still.svg`, out.replace('@media (prefers-reduced-motion:reduce){*{animation:none!important}}', '*{animation:none!important}'));
 }
-for (const [n, f] of Object.entries({ flavor, lychee, powerflow, notchagent, kestrel, freshlock })) save(`${n}.svg`, f());
-save('footer.svg', footer());
+if (MODE === 'profile') {
+  for (const m of ['light', 'dark']) {
+    save(`hero-${m}.svg`, hero(m));
+    save(`tools-${m}.svg`, tools(m));
+    save(`button-site-${m}.svg`, button('Visit tame.gg', m, true));
+    save(`button-projects-${m}.svg`, button('All projects', m, false));
+    save(`button-tools-${m}.svg`, button('Browser tools', m, false));
+  }
+  save('footer.svg', footer());
+}
