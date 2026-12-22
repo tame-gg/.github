@@ -487,6 +487,71 @@ function silk(card) {
   return card('Silk', 'Every region of the world on its own thread.', { bg: [[0, '#FFF1D2'], [1, '#FACB85']], ink: NAVY, soft: '#4A3A6B', dots: '#fff', dotO: 0.85, seed: 83, css, art });
 }
 
+function ludicrous(card) {
+  // A drive logs itself as it happens and the battery drains; then the car plugs in and fills up again.
+  const D = 10;
+  const road = 276;
+  const [from, stop, cw] = [-170, 326, 150];
+  const [go, park] = [0.2, 4.4];
+  const speed = (stop - from) / (park - go);
+  const rand = rng(35);
+  let css = '@keyframes hb{0%,100%{opacity:1}50%{opacity:.3}}@keyframes sp{to{transform:rotate(360deg)}}';
+  const at = (x) => `transform:translateX(${x}px)`;
+  css += kf('car', D, [[0, at(from)], [go, at(from)], [park, at(stop)], [8.7, at(stop)], [9.7, at(820)], [D, at(820)]]) + `.car{${at(stop)};animation:car ${D}s linear infinite}`;
+  // The trip: one column every few metres, drawn as the car passes under it.
+  const n = 24;
+  let art = '';
+  for (let i = 0; i < n; i++) {
+    const x = 40 + i * 15;
+    const h = Math.max(2, Math.round(6 + Math.sin(i * 0.42 - 0.6) * 4 + (rand() - 0.5) * 3 - (i > 20 ? (i - 20) * 2 : 0)));
+    const t = go + (x + 5 - cw / 2 - from) / speed;
+    css += kf(`b${i}`, D, [[0, 'opacity:0'], [t, 'opacity:0'], [t + 0.05, 'opacity:1'], [8.9, 'opacity:1'], [9.4, 'opacity:0'], [D, 'opacity:0']]);
+    const rows = Array.from({ length: h }, (_, q) => `M${x} ${186 - q * 11}h10v8h-10z`);
+    art += `<g style="animation:b${i} ${D}s linear infinite"><path d="${rows.slice(0, -1).join('')}" fill="${NAVY}" fill-opacity=".55"/><path d="${rows.at(-1)}" fill="#fff"/></g>`;
+  }
+  art += `<path d="M34 201H404" stroke="${NAVY}" stroke-opacity=".5" stroke-width="4"/>`;
+  // Road, right across the sky on both sides.
+  art += `<path d="M-160 ${road}H760V${road + 26}H-160z" fill="${NAVY}"/><path d="M-160 ${road + 13}H760" stroke="${GOLD}" stroke-width="4" stroke-dasharray="26 22"/>`;
+  // Battery: four cells go on the drive and come back at the charger.
+  art += `<path d="${pixelRect(424, 48, 124, 54, 4, 2)}" fill="${NAVY}"/><path d="M548 64h9v22h-9z" fill="${NAVY}"/>`;
+  for (let j = 0; j < 7; j++) {
+    const x = 435 + j * 15;
+    const cell = `M${x} 60h11v30h-11z`;
+    art += `<path d="${cell}" fill="#fff" fill-opacity=".14"/>`;
+    if (j < 3) art += `<path d="${cell}" fill="#8FE08A"/>`;
+    else {
+      const off = 1.4 + (6 - j) * 0.8;
+      const on = 5.3 + (j - 3) * 0.7;
+      css += kf(`c${j}`, D, [[0, 'opacity:1'], [off, 'opacity:1'], [off + 0.05, 'opacity:0'], [on, 'opacity:0'], [on + 0.05, 'opacity:1'], [D, 'opacity:1']]);
+      art += `<path style="animation:c${j} ${D}s linear infinite" d="${cell}" fill="#8FE08A"/>`;
+    }
+  }
+  // Charger and its cable, which is only there while the car is.
+  const plug = [[0, 'opacity:0'], [4.8, 'opacity:0'], [4.85, 'opacity:1'], [8.3, 'opacity:1'], [8.35, 'opacity:0'], [D, 'opacity:0']];
+  css += kf('pl', D, plug) + `.pl{animation:pl ${D}s linear infinite}@keyframes cu{to{stroke-dashoffset:-32}}`;
+  const cable = `M512 196C486 196 502 246 ${stop + cw - 8} 242`;
+  art += `<path d="${pixelRect(508, 160, 48, 116, 4, 2)}" fill="${NAVY}"/><path shape-rendering="crispEdges" fill="${GOLD}" d="${gridPath(['...##.', '..##..', '.##...', '#####.', '..##..', '.##...', '##....'], '#', 5, 518, 176)}"/><path style="animation:hb 1s steps(2) infinite" d="M518 232h28v8h-28z" fill="#8FE08A"/>`;
+  // The car, facing right.
+  const body = [
+    '..........##########..........',
+    '........##oooo#ooooo##........',
+    '......##ooooo##ooooooo##......',
+    '....##oooooo###oooooooo###....',
+    '.############################.',
+    '##############################',
+    '#############################y',
+    'r############################y',
+    'r#############################',
+    '.############################.',
+  ];
+  const c = 5;
+  const top = road - 62;
+  const wheel = (x) => `<g transform="translate(${x} ${road - 14})"><path shape-rendering="crispEdges" fill="${NAVY}" d="${gridPath(['..####..', '.######.', '########', '########', '########', '########', '.######.', '..####..'], '#', 4, -16, -16)}"/><path style="animation:sp .9s steps(8) infinite" d="M-7 -2h14v4h-14zM-2 -7h4v14h-4z" fill="#C9D6F5"/></g>`;
+  art += `<g class="car"><g shape-rendering="crispEdges"><path fill="#fff" d="${gridPath(body, '#', c, 0, top)}"/><path fill="${NAVY}" d="${gridPath(body, 'o', c, 0, top)}"/><path fill="${GOLD}" d="${gridPath(body, 'y', c, 0, top)}"/><path fill="#C22F5B" d="${gridPath(body, 'r', c, 0, top)}"/><path fill="#D5DEF6" d="M5 ${top + 45}h140v5h-140z"/></g>${wheel(32)}${wheel(118)}</g>`;
+  art += `<g class="pl"><path d="${cable}" stroke="${NAVY}" stroke-width="7"/><path style="animation:cu .7s linear infinite" d="${cable}" stroke="#8FE08A" stroke-width="4" stroke-dasharray="8 24"/></g>`;
+  return card('Ludicrous', 'Every drive, every charge, logged.', { bg: [[0, '#FFB79A'], [1, '#EE5F6B']], ink: NAVY, soft: '#5A1F4A', dots: '#fff', dotO: 0.6, seed: 94, css, art });
+}
+
 /* ---------------------------------------------------- tools, buttons, end */
 
 function tools(mode) {
@@ -553,7 +618,7 @@ function footer() {
 
 const PROJECTS = { flavor, lychee, powerflow, notchagent, kestrel, freshlock };
 // On the website, but not on the profile README and without a banner.
-const SITE_ONLY = { conduit, palladium, silk };
+const SITE_ONLY = { conduit, palladium, silk, ludicrous };
 for (const [n, f] of Object.entries(MODE === 'scenes' ? { ...PROJECTS, ...SITE_ONLY } : PROJECTS)) {
   const out = f({ profile: card, banners: banner, scenes: scene }[MODE]);
   save(`${n}.svg`, out);
