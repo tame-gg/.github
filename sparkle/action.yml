@@ -1,0 +1,19 @@
+name: Publish Sparkle updates
+description: Verify a published macOS release and publish signed appcasts to cdn.tame.gg
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      run: |
+        set -euo pipefail
+        if ! rsync --version | grep -q "rsync  version 3"; then
+          brew install rsync
+          export PATH="$(brew --prefix rsync)/bin:$PATH"
+        fi
+        work=$(mktemp -d)
+        trap 'rm -rf "$work"' EXIT
+        cd "$work"
+        curl -fsSL --retry 3 https://github.com/sparkle-project/Sparkle/releases/download/2.11.1/Sparkle-2.11.1.tar.xz -o sparkle.tar.xz
+        echo 'd1ab0b72bb04127d1bc3c530a65521a69399149c772d18937e4b5a18a73ade98  sparkle.tar.xz' | shasum -a 256 -c -
+        tar xf sparkle.tar.xz ./bin
+        python3 "$GITHUB_ACTION_PATH/publish.py"
