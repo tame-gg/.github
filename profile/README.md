@@ -19,7 +19,7 @@
 <p align="center">
   <a href="https://github.com/tame-gg/Flavor"><img src="/profile/assets/flavor.svg" width="49%" alt="Flavor: every tailnet connected, side by side. One computer linked to its work, home and lab networks at the same time."></a>
   <a href="https://github.com/tame-gg/lychee"><img src="/profile/assets/lychee.svg" width="49%" alt="Lychee: one download, every network you have. Blocks arrive over Wi-Fi, Ethernet and USB and assemble into a pixel lychee."></a>
-  <a href="https://github.com/tame-gg/powerflow"><img src="/profile/assets/powerflow.svg" width="49%" alt="Powerflow: see where your Mac's power goes. 96 watts flow into the battery, chip, screen and fans."></a>
+  <a href="https://tame.gg/projects/kestrel"><img src="/profile/assets/powerflow.svg" width="49%" alt="Powerflow is now part of Kestrel. 96 watts flow into the battery, chip, screen and fans."></a>
   <a href="https://github.com/tame-gg/NotchAgent"><img src="/profile/assets/notchagent.svg" width="49%" alt="NotchAgent: your AI agents, live in the notch. The notch opens to ask whether an agent may run a command."></a>
   <a href="https://tame.gg/projects/kestrel"><img src="/profile/assets/kestrel.svg" width="49%" alt="Kestrel: what every app did, for 30 days. One row of daily activity per app."></a>
   <a href="https://github.com/tame-gg/freshlock"><img src="/profile/assets/freshlock.svg" width="49%" alt="FreshLock: Touch ID for any app on your Mac. A fingerprint clears the shutter covering a window."></a>
@@ -29,9 +29,9 @@
 | --- | --- | --- |
 | **[Flavor](https://github.com/tame-gg/Flavor)** | Keeps several Tailscale and Headscale networks connected at once, and shows you both paths when two of them share an address | [Linux, macOS, Windows 11](https://github.com/tame-gg/Flavor/wiki/Install) |
 | **[Lychee](https://github.com/tame-gg/lychee)** | Downloads one file over Wi-Fi, Ethernet and a tethered phone together. Torrents too | [Windows, macOS, Linux](https://github.com/tame-gg/lychee/releases/latest) |
-| **[Powerflow](https://github.com/tame-gg/powerflow)** | Live power, battery and charging history in the menu bar | [Apple silicon Macs](https://github.com/tame-gg/powerflow/releases/latest) |
+| **[Powerflow](https://github.com/tame-gg/powerflow)** | Powerflow has moved into [Kestrel](https://tame.gg/projects/kestrel). Open **Battery** for live power flow and charging history | [Migration guide](https://tame.gg/projects/powerflow) |
 | **[NotchAgent](https://github.com/tame-gg/NotchAgent)** | Approvals, tool calls and status from Claude Code, Codex, Cursor and more | [macOS 14+](https://github.com/tame-gg/NotchAgent/releases/latest) |
-| **[Kestrel](https://tame.gg/projects/kestrel)** | A system monitor that remembers, with one row per app | Pre-release |
+| **[Kestrel](https://tame.gg/projects/kestrel)** | Tracks app activity, drive health and power use. Check connected devices in **More Devices** | [Apple silicon and Intel Macs](https://tame.gg/projects/kestrel) |
 | **[FreshLock](https://github.com/tame-gg/freshlock)** | Locks any app behind Touch ID, Apple Watch or your password | [macOS 15+](https://github.com/tame-gg/freshlock/releases/latest) |
 
 <details>
@@ -42,7 +42,6 @@
 brew tap tame-gg/tap
 brew trust tame-gg/tap   # Homebrew 6+
 
-brew install --cask powerflow
 brew install --cask freshlock
 brew install flavor && brew services start flavor
 brew install --cask flavor-desktop

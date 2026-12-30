@@ -79,7 +79,7 @@ function hero(mode) {
   const list = [
     ['FLAVOR', 'Every tailnet at once', 'flavor'],
     ['LYCHEE', 'Every network, one file', 'down'],
-    ['POWERFLOW', 'Where the watts go', 'live'],
+    ['POWERFLOW', 'Now in Kestrel', 'live'],
     ['NOTCHAGENT', 'AI agents in the notch', 'notchagent'],
     ['FRESHLOCK', 'Touch ID for any app', 'abyss'],
     ['KESTREL', '30 days of your machine', 'kestrel'],
@@ -273,7 +273,7 @@ function powerflow(card) {
   art += `<path d="${pixelRect(34, inY - 6, 120, Math.round(h) + 12, 5, 2)}" fill="${NAVY}"/>`;
   const bolt = ['...##.', '..##..', '.##...', '#####.', '..##..', '.##...', '##....'];
   art += `<path style="animation:gl 1.4s ease-in-out infinite" shape-rendering="crispEdges" fill="${GOLD}" d="${gridPath(bolt, '#', 9, 68, inY + 22)}"/>${text(F.anton, '96W', 40, 94, inY + 138, PALE, { anchor: 'middle' })}`;
-  return card('Powerflow', 'See where your Mac’s power goes.', { bg: [[0, '#C9ECFE'], [1, '#93D2F8']], ink: NAVY, soft: '#1B3A80', dots: '#fff', dotO: 0.8, seed: 15, css, art });
+  return card('Powerflow', 'Now in Kestrel’s Battery view.', { bg: [[0, '#C9ECFE'], [1, '#93D2F8']], ink: NAVY, soft: '#1B3A80', dots: '#fff', dotO: 0.8, seed: 15, css, art });
 }
 
 function notchagent(card) {
