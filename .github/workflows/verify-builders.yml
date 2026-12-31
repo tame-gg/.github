@@ -9,7 +9,7 @@ jobs:
       fail-fast: false
       matrix:
         os: [ubuntu-latest, macos-latest]
-    runs-on: ${{ matrix.os }}
+    runs-on: ${{ matrix.os == 'macos-latest' && fromJSON('["self-hosted","macOS","ARM64","m1-pro"]') || matrix.os == 'ubuntu-latest' && fromJSON('["self-hosted","linux","beast"]') || matrix.os }}
     timeout-minutes: 10
     steps:
       - name: Check runner and compile a native executable
@@ -31,7 +31,7 @@ jobs:
           file native-test
           ./native-test
   windows-cross:
-    runs-on: windows-latest
+    runs-on: [self-hosted, linux, beast]
     timeout-minutes: 10
     steps:
       - name: Cross-compile a Windows executable on Beast
