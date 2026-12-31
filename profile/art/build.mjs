@@ -556,31 +556,17 @@ function ludicrous(card) {
 
 function voltium(banner) {
   // Pulses travel from the chip to three independent microVMs.
-  const volt = '#D4FF53';
-  const bolt = [
-    '......####.',
-    '.....####..',
-    '....####...',
-    '...####....',
-    '..####.....',
-    '.##########',
-    '##########.',
-    '.....####..',
-    '....####...',
-    '...####....',
-    '...###.....',
-    '..###......',
-    '..##.......',
-    '.##........',
-  ];
+  const volt = '#C0FA38';
+  // Official Voltium mark, in its original 100 x 100 coordinate system.
+  const mark = `<path d="M5 18L59 0L74 7.5L52.674 33.891L5 18ZM83 12L95 18L95 82L59 100L41 94L82 44L61 44L83 12ZM31 90.667L5 82L5 57L45.4 70.467L31 90.667ZM49.432 64.811L5 50L5 25L48.218 39.406L34 57L55 57L49.432 64.811ZM13 36.167L28 41.167L28 49.167L13 44.167L13 36.167ZM13 68.167L28 73.167L28 81.167L13 76.167L13 68.167Z" fill-rule="evenodd" fill="${volt}"/>`;
   const css = '@keyframes send{to{stroke-dashoffset:-216}}.send{animation:send 2.4s linear infinite}@keyframes charge{50%{opacity:.48}}.charge{animation:charge 2.4s ease-in-out infinite}';
   let art = '';
   for (let i = 0; i < 7; i++) {
     const p = 110 + i * 20;
     art += `<path fill="${SKY}" d="M${p} 64h10v22h-10zM${p} 264h10v22h-10zM64 ${p}h22v10H64zM264 ${p}h22v10h-22z"/>`;
   }
-  art += `<path fill="${SKY}" d="${pixelRect(82, 82, 186, 186, 6, 3)}"/><path fill="${VOID}" d="${pixelRect(88, 88, 174, 174, 6, 3)}"/><path fill="${NAVY}" stroke="${DEEP}" stroke-width="4" d="${pixelRect(104, 104, 142, 142, 5, 2)}"/>`;
-  art += icon(bolt, 8, 131, 119, volt);
+  art += `<path fill="${SKY}" d="${pixelRect(82, 82, 186, 186, 6, 3)}"/><path fill="${VOID}" d="${pixelRect(88, 88, 174, 174, 6, 3)}"/><path fill="#232629" stroke="${DEEP}" stroke-width="4" d="${pixelRect(104, 104, 142, 142, 5, 2)}"/>`;
+  art += `<g transform="translate(121 121) scale(1.08)">${mark}</g>`;
   const jobs = [
     ['BUILD', 65, SKY, 'M286 115h24V65h76'],
     ['TEST', 175, volt, 'M286 175h100'],
