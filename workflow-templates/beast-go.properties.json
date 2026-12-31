@@ -1,0 +1,6 @@
+{
+  "name": "Coolify · Go for Linux, Windows and macOS",
+  "description": "Build a pure Go project on Beast and armbeast using the Coolify runner queue.",
+  "categories": ["Go"],
+  "filePatterns": ["^go.mod$"]
+}

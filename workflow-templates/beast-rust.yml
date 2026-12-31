@@ -1,0 +1,23 @@
+name: Rust builds on Coolify
+on:
+  workflow_dispatch:
+  push:
+    branches: ["$default-branch"]
+permissions:
+  contents: read
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        target: [x86_64-unknown-linux-gnu, x86_64-pc-windows-gnu, aarch64-apple-darwin, x86_64-apple-darwin]
+    runs-on: ${{ endsWith(matrix.target, '-apple-darwin') && fromJSON('["self-hosted","macOS","ARM64","m1-pro"]') || fromJSON('["self-hosted","linux","beast"]') }}
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.target }}
+      - run: cargo build --release --target "${{ matrix.target }}"

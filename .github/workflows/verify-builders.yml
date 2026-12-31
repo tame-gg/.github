@@ -1,0 +1,46 @@
+name: Verify Coolify builders
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  native:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    steps:
+      - name: Check runner and compile a native executable
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$RUNNER_NAME" == coolify-runner-* ]]
+          case "$RUNNER_OS" in
+            macOS)
+              [[ "$(hostname)" == armbeast && "$RUNNER_ARCH" == ARM64 ]]
+              xcodebuild -version
+              ;;
+            Linux) [[ "$RUNNER_ARCH" == X64 ]] ;;
+            *) exit 1 ;;
+          esac
+          cd "$RUNNER_TEMP"
+          printf 'int main(void) { return 0; }\n' > test.c
+          cc test.c -o native-test
+          file native-test
+          ./native-test
+  windows-cross:
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - name: Cross-compile a Windows executable on Beast
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$RUNNER_NAME" == coolify-runner-* && "$RUNNER_OS" == Linux ]]
+          cd "$RUNNER_TEMP"
+          echo 'fn main() { println!("Built on Beast"); }' > hello.rs
+          rustc --target x86_64-pc-windows-gnu hello.rs -o hello.exe
+          file hello.exe | grep -F 'PE32+'
+          WINEDEBUG=-all wine64 hello.exe

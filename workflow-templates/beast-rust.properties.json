@@ -1,0 +1,6 @@
+{
+  "name": "Coolify · Rust for Linux, Windows and macOS",
+  "description": "Cross-compile Windows with MinGW on Beast and build both Mac architectures on armbeast.",
+  "categories": ["Rust"],
+  "filePatterns": ["^Cargo.toml$"]
+}

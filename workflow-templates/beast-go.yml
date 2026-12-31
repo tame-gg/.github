@@ -1,0 +1,27 @@
+name: Go builds on Coolify
+on:
+  workflow_dispatch:
+  push:
+    branches: ["$default-branch"]
+permissions:
+  contents: read
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        target: [linux, windows, darwin]
+    runs-on: ${{ matrix.target == 'darwin' && fromJSON('["self-hosted","macOS","ARM64","m1-pro"]') || fromJSON('["self-hosted","linux","beast"]') }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - run: go build ./...
+        env:
+          GOOS: ${{ matrix.target }}
+          GOARCH: ${{ matrix.target == 'darwin' && 'arm64' || 'amd64' }}
+          CGO_ENABLED: "0"
