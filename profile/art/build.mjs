@@ -554,6 +554,50 @@ function ludicrous(card) {
 
 /* ---------------------------------------------------- tools, buttons, end */
 
+function voltium(banner) {
+  // Pulses travel from the chip to three independent microVMs.
+  const volt = '#D4FF53';
+  const bolt = [
+    '......####.',
+    '.....####..',
+    '....####...',
+    '...####....',
+    '..####.....',
+    '.##########',
+    '##########.',
+    '.....####..',
+    '....####...',
+    '...####....',
+    '...###.....',
+    '..###......',
+    '..##.......',
+    '.##........',
+  ];
+  const css = '@keyframes send{to{stroke-dashoffset:-216}}.send{animation:send 2.4s linear infinite}@keyframes charge{50%{opacity:.48}}.charge{animation:charge 2.4s ease-in-out infinite}';
+  let art = '';
+  for (let i = 0; i < 7; i++) {
+    const p = 110 + i * 20;
+    art += `<path fill="${SKY}" d="M${p} 64h10v22h-10zM${p} 264h10v22h-10zM64 ${p}h22v10H64zM264 ${p}h22v10h-22z"/>`;
+  }
+  art += `<path fill="${SKY}" d="${pixelRect(82, 82, 186, 186, 6, 3)}"/><path fill="${VOID}" d="${pixelRect(88, 88, 174, 174, 6, 3)}"/><path fill="${NAVY}" stroke="${DEEP}" stroke-width="4" d="${pixelRect(104, 104, 142, 142, 5, 2)}"/>`;
+  art += icon(bolt, 8, 131, 119, volt);
+  const jobs = [
+    ['BUILD', 65, SKY, 'M286 115h24V65h76'],
+    ['TEST', 175, volt, 'M286 175h100'],
+    ['AGENT', 285, PINK, 'M286 235h24v50h76'],
+  ];
+  jobs.forEach(([name, y, color, route], i) => {
+    const delay = `style="animation-delay:${-i * 0.8}s"`;
+    art += `<path d="${route}" stroke="${color}" stroke-width="6" opacity=".4"/><path class="send" ${delay} d="${route}" stroke="${color}" stroke-width="8" stroke-dasharray="16 56"/>`;
+    art += `<path fill="${color}" d="${pixelRect(382, y - 39, 162, 78, 5, 2)}"/><path fill="${VOID}" d="${pixelRect(387, y - 34, 152, 68, 5, 2)}"/>`;
+    art += `<path class="charge" ${delay} fill="${color}" d="M404 ${y - 8}h16v16h-16z"/>`;
+    art += text(F.mono, name, 26, 435, y + 9, color, { track: 0.04 });
+  });
+  return banner('Voltium', 'A Linux microVM for every task.', {
+    bg: [[0, '#071032'], [1, '#173C78']], ink: PALE, soft: volt, dots: DEEP, dotO: 0.45, seed: 52, css, art,
+  });
+}
+
 function tools(mode) {
   const T = THEME[mode];
   const [W, H, D] = [1200, 330, 9];
@@ -624,6 +668,7 @@ for (const [n, f] of Object.entries(MODE === 'scenes' ? { ...PROJECTS, ...SITE_O
   save(`${n}.svg`, out);
   if (MODE === 'scenes') save(`${n}-still.svg`, out.replace('@media (prefers-reduced-motion:reduce){*{animation:none!important}}', '*{animation:none!important}'));
 }
+if (MODE === 'profile' || MODE === 'banners') save('voltium.svg', voltium(banner));
 if (MODE === 'profile') {
   for (const m of ['light', 'dark']) {
     save(`hero-${m}.svg`, hero(m));

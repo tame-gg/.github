@@ -64,6 +64,14 @@ scoop install tame-gg/flavor
   </picture>
 </a>
 
+## Cloud compute
+
+<a href="https://github.com/VoltiumSH">
+  <img src="/profile/assets/voltium.svg" width="100%" alt="Voltium. A Linux microVM for every task. A processor powers a build, a test and an AI agent in parallel.">
+</a>
+
+**[Voltium](https://github.com/VoltiumSH)** is a tame.gg subsidiary building cloud infrastructure for AI agents and CI pipelines. If a test fails overnight, we want you to be able to restore its Linux microVM in the morning and debug it with the same files and dependencies.
+
 ## Also from us
 
 - **[Pulse](https://github.com/tame-gg/pulse)**: temperatures, fans and memory in the menu bar, for Apple silicon.
