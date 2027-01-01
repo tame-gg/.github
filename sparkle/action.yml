@@ -6,7 +6,8 @@ runs:
     - shell: bash
       run: |
         set -euo pipefail
-        if ! rsync --version | grep -q "rsync  version 3"; then
+        # Read the full version output so pipefail cannot mistake SIGPIPE for a missing rsync.
+        if ! grep -q "rsync  version 3" <<< "$(rsync --version)"; then
           brew install rsync
           export PATH="$(brew --prefix rsync)/bin:$PATH"
         fi
